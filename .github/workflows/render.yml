@@ -28,7 +28,7 @@ jobs:
       - name: Voice and page (Egyptian neural voice)
         if: ${{ inputs.scenes != '' }}
         run: |
-          pip install -q edge-tts
+          pip install -q --break-system-packages edge-tts
           echo "${{ inputs.scenes }}" | base64 -d > /tmp/scenes.json
           python3 gen.py "${{ inputs.evoice }}"
           curl -fsSL https://nilvo-bot.nilvo-ai.workers.dev/logo.png -o /tmp/logo.png
