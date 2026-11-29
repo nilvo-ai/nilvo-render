@@ -1,0 +1,29 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      id: {description: job id, required: true}
+      url: {description: page url, required: true}
+      secs: {default: "30"}
+      fps: {default: "24"}
+      w: {default: "1280"}
+      h: {default: "720"}
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-audit --no-fund
+      - name: Fetch page
+        run: curl -fsSL "${{ inputs.url }}" -o /tmp/page.html
+      - name: Render frames
+        run: CHROME=$(which google-chrome) node render.mjs /tmp/page.html /tmp/frames ${{ inputs.secs }} ${{ inputs.fps }} ${{ inputs.w }} ${{ inputs.h }}
+      - name: Encode
+        run: ffmpeg -y -framerate ${{ inputs.fps }} -i /tmp/frames/%04d.png -c:v libx264 -pix_fmt yuv420p -crf 23 -movflags +faststart /tmp/out.mp4
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ inputs.id }}" /tmp/out.mp4 --title "${{ inputs.id }}" --notes "render" --repo "${{ github.repository }}"
