@@ -5,6 +5,8 @@ on:
       id: {description: job id, required: true}
       url: {description: page url, required: true}
       audio: {default: ""}
+      scenes: {default: ""}
+      evoice: {default: "ar-EG-ShakirNeural"}
       secs: {default: "30"}
       fps: {default: "24"}
       w: {default: "1280"}
@@ -21,13 +23,25 @@ jobs:
       - name: Arabic fonts
         run: sudo apt-get install -y -qq fonts-noto-core fonts-noto-extra || true
       - name: Fetch page
+        if: ${{ inputs.scenes == '' }}
         run: curl -fsSL "${{ inputs.url }}" -o /tmp/page.html
+      - name: Voice and page (Egyptian neural voice)
+        if: ${{ inputs.scenes != '' }}
+        run: |
+          pip install -q edge-tts
+          echo "${{ inputs.scenes }}" | base64 -d > /tmp/scenes.json
+          python3 gen.py "${{ inputs.evoice }}"
+          curl -fsSL https://nilvo-bot.nilvo-ai.workers.dev/logo.png -o /tmp/logo.png
+          node build.mjs
+          echo "SECS=$(python3 -c "import json;print(int(sum(json.load(open('/tmp/durs.json')))+1.6))")" >> $GITHUB_ENV
       - name: Render frames
-        run: CHROME=$(which google-chrome) node render.mjs /tmp/page.html /tmp/frames ${{ inputs.secs }} ${{ inputs.fps }} ${{ inputs.w }} ${{ inputs.h }}
+        run: CHROME=$(which google-chrome) node render.mjs /tmp/page.html /tmp/frames ${{ env.SECS || inputs.secs }} ${{ inputs.fps }} ${{ inputs.w }} ${{ inputs.h }}
       - name: Encode
         run: |
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          if [ -n "${{ inputs.audio }}" ]; then
+          if [ -f /tmp/a.wav ]; then
+            ffmpeg -y -framerate ${{ inputs.fps }} -i /tmp/frames/%04d.png -i /tmp/a.wav -c:v libx264 -pix_fmt yuv420p -crf 23 -c:a aac -b:a 128k -shortest -movflags +faststart /tmp/out.mp4
+          elif [ -n "${{ inputs.audio }}" ]; then
             curl -fsSL "${{ inputs.audio }}" -o /tmp/a.wav
             ffmpeg -y -framerate ${{ inputs.fps }} -i /tmp/frames/%04d.png -i /tmp/a.wav -c:v libx264 -pix_fmt yuv420p -crf 23 -c:a aac -b:a 128k -shortest -movflags +faststart /tmp/out.mp4
           else
