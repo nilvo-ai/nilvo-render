@@ -4,6 +4,7 @@ on:
     inputs:
       id: {description: job id, required: true}
       url: {description: page url, required: true}
+      audio: {default: ""}
       secs: {default: "30"}
       fps: {default: "24"}
       w: {default: "1280"}
@@ -17,6 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm install --no-audit --no-fund
+      - name: Arabic fonts
+        run: sudo apt-get install -y -qq fonts-noto-core fonts-noto-extra || true
       - name: Fetch page
         run: curl -fsSL "${{ inputs.url }}" -o /tmp/page.html
       - name: Render frames
@@ -24,7 +27,12 @@ jobs:
       - name: Encode
         run: |
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          ffmpeg -y -framerate ${{ inputs.fps }} -i /tmp/frames/%04d.png -c:v libx264 -pix_fmt yuv420p -crf 23 -movflags +faststart /tmp/out.mp4
+          if [ -n "${{ inputs.audio }}" ]; then
+            curl -fsSL "${{ inputs.audio }}" -o /tmp/a.wav
+            ffmpeg -y -framerate ${{ inputs.fps }} -i /tmp/frames/%04d.png -i /tmp/a.wav -c:v libx264 -pix_fmt yuv420p -crf 23 -c:a aac -b:a 128k -shortest -movflags +faststart /tmp/out.mp4
+          else
+            ffmpeg -y -framerate ${{ inputs.fps }} -i /tmp/frames/%04d.png -c:v libx264 -pix_fmt yuv420p -crf 23 -movflags +faststart /tmp/out.mp4
+          fi
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
