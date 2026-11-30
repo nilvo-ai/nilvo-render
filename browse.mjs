@@ -18,7 +18,7 @@ try {
       else if (s.op === "fill") { const t = await p.$eval(s.selector, e => (e.type || "").toLowerCase()); if (t === "password") throw new Error("password fields are blocked"); await p.click(s.selector, { clickCount: 3 }); await p.type(s.selector, String(s.value || "")); }
       else if (s.op === "press") await p.keyboard.press(s.key);
       else if (s.op === "wait") await new Promise(r => setTimeout(r, Math.min(5000, +s.ms || 1000)));
-      else if (s.op === "text") text = (await p.evaluate(() => document.body.innerText)).slice(0, 12000);
+      else if (s.op === "text") text = ("TITLE: " + (await p.title()) + "\nURL: " + p.url() + "\n\n" + (await p.evaluate(() => document.body.innerText))).slice(0, 12000);
       else if (s.op === "screenshot") shot = Buffer.from(await p.screenshot({ type: "jpeg", quality: 55 })).toString("base64");
       else throw new Error("unknown op");
       log.push(`${i + 1} ${s.op} ok`);

@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Nilvo Browser Helper",
+  "version": "0.1.0",
+  "description": "Lets your own Nilvo bot work in this browser, only on sites you allow and only after you approve each request.",
+  "permissions": ["storage", "alarms", "scripting", "tabs", "notifications"],
+  "host_permissions": ["https://nilvo-bot.nilvo-ai.workers.dev/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "icons": { "128": "icon128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Nilvo" }
+}
