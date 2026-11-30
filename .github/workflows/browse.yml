@@ -1,0 +1,21 @@
+name: browse
+on:
+  workflow_dispatch:
+    inputs:
+      id: {description: job id (the steps stay private in the bot), required: true}
+permissions:
+  contents: read
+jobs:
+  browse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-audit --no-fund
+      - run: sudo apt-get install -y -qq fonts-noto-core fonts-noto-extra || true
+      - name: Run browser job
+        env:
+          JOB_ID: ${{ inputs.id }}
+          TRAIN_KEY: ${{ secrets.TRAIN_KEY }}
+          CHROME: /usr/bin/google-chrome
+        run: node browse.mjs
