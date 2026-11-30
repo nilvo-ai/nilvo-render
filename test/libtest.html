@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><meta charset="utf-8"><style>*{margin:0}body{background:#040b22;color:#22e6d0;font:900 9vw Georgia;overflow:hidden}#t{position:absolute;left:8%;top:12%}#c{position:absolute;right:6%;bottom:8%;width:40%;height:50%}.css{position:absolute;left:8%;bottom:10%;width:20vw;height:2vw;background:#7c5cff;animation:g 3s linear both}@keyframes g{from{width:0}to{width:30vw}}</style>
+<body><div id="t">NILVO</div><div class="css"></div><canvas id="c"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const tl=gsap.timeline({paused:true,repeat:-1}); tl.from("#t",{y:200,opacity:0,duration:1,ease:"expo.out"}).to("#t",{letterSpacing:"0.2em",duration:2});
+const c=document.getElementById("c"),R=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});R.setSize(c.clientWidth,c.clientHeight,false);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,c.clientWidth/c.clientHeight,.1,100);C.position.z=4;
+const M=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.5,1.5),new THREE.MeshNormalMaterial());S.add(M);
+function draw(ms){M.rotation.y=ms/1000*1.2;M.rotation.x=ms/1000*.7;R.render(S,C)}
+window.__seek=ms=>{tl.time((ms/1000)%tl.duration());draw(ms)};
+if(!window.__RENDER){const t0=performance.now();(function f(){window.__seek(performance.now()-t0);requestAnimationFrame(f)})()}
+</script></html>
