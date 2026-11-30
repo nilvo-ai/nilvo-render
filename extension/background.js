@@ -12,7 +12,7 @@ async function S() { return chrome.storage.local.get(["token", "on", "onUntil", 
 async function api(path, token, body) { const r = await fetch(BASE + path, { method: body ? "POST" : "GET", headers: { authorization: "Bearer " + token, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined }); return r.ok ? r.json() : null; }
 async function poll() {
   const s = await S(); if (!s.token) return;
-  if (!s.on || s.onUntil < Date.now()) { if (s.on) await chrome.storage.local.set({ on: false }); return; }
+  if (!s.on || !(s.onUntil > Date.now())) { await chrome.storage.local.set({ on: false, pending: [] }); chrome.action.setBadgeText({ text: "" }); return; }
   const j = await api("/ext/poll", s.token); if (!j || !j.job) return;
   const p = s.pending || []; if (p.some(x => x.id === j.job.id)) return;
   p.push(j.job); await chrome.storage.local.set({ pending: p });
@@ -23,16 +23,18 @@ async function deny(i) { const s = await S(); const p = s.pending || []; const [
 async function run(i) {
   const s = await S(); const p = s.pending || []; const [job] = p.splice(i, 1); await chrome.storage.local.set({ pending: p }); chrome.action.setBadgeText({ text: p.length ? String(p.length) : "" }); if (!job) return;
   const log = []; let text = "", shot = "", ok = true, tab = null;
-  const allowed = o => (s.sites || []).includes(o);
+  let cur = s; const allowed = o => (cur.sites || []).includes(o);
+  const live = () => cur.on === true && cur.onUntil > Date.now();
   try {
     for (const [k, st] of job.steps.slice(0, 15).entries()) {
       try {
+        cur = await S(); if (!live()) throw new Error("extension is switched off or expired");
         if (st.op === "goto") { const u = new URL(st.url); if (u.protocol !== "https:" || !allowed(u.origin)) throw new Error("site not allowed: " + u.origin); if (!tab) tab = await chrome.tabs.create({ url: st.url, active: true }); else await chrome.tabs.update(tab.id, { url: st.url }); await new Promise(r => { const f = (id, c) => { if (id === tab.id && c.status === "complete") { chrome.tabs.onUpdated.removeListener(f); r(); } }; chrome.tabs.onUpdated.addListener(f); setTimeout(r, 20000); }); }
         else {
           if (!tab) throw new Error("open a page first with goto");
           tab = await chrome.tabs.get(tab.id); const o = new URL(tab.url).origin; if (!allowed(o)) throw new Error("site not allowed: " + o);
           if (st.op === "wait") await new Promise(r => setTimeout(r, Math.min(5000, +st.ms || 1000)));
-          else if (st.op === "screenshot") shot = (await chrome.tabs.captureVisibleTab(tab.windowId, { format: "jpeg", quality: 55 })).split(",")[1] || "";
+          else if (st.op === "screenshot") throw new Error("screenshots are not supported in the extension (Chrome needs all-sites access for that); use text");
           else { const [r] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, args: [st], func: step }); if (r.result && r.result.err) throw new Error(r.result.err); if (st.op === "text") text = (r.result.text || "").slice(0, 12000); if (st.op === "click") await new Promise(r => setTimeout(r, 1200)); }
         }
         log.push((k + 1) + " " + st.op + " ok");

@@ -17,7 +17,7 @@ async function render() {
   const p = s.pending || []; const box = $("pending"); box.textContent = "";
   p.forEach((j, i) => {
     const d = document.createElement("div"); d.className = "b"; const h = document.createElement("b"); h.textContent = "Request from Nilvo"; d.append(h);
-    j.steps.forEach((x, k) => { d.append(document.createElement("br")); d.append((k + 1) + ". " + x.op + " " + (x.url || x.text || x.selector || x.key || "") + (x.value ? " = " + String(x.value).slice(0, 40) : "")); });
+    j.steps.forEach((x, k) => { d.append(document.createElement("br")); d.append((k + 1) + ". " + x.op + " " + (x.url || x.text || x.selector || x.key || "") + (x.value ? " = " + String(x.value) : "")); });
     d.append(document.createElement("br"));
     const a = document.createElement("button"); a.textContent = "Approve and run"; a.onclick = () => chrome.runtime.sendMessage({ t: "approve", i }, () => setTimeout(render, 300));
     const n = document.createElement("button"); n.className = "d"; n.textContent = "Deny"; n.onclick = () => chrome.runtime.sendMessage({ t: "deny", i }, () => setTimeout(render, 300));
