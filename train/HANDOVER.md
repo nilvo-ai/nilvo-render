@@ -102,3 +102,29 @@ to speak with Nilvo's voices.
   model zip for personal use inside Nilvo only.
 - Current status: pipeline deployed 2026-12-01, first clips generate overnight;
   no clips and no trained voice model yet.
+
+## Safety and product architecture (added 2026-12-01, inspired by a review of n8n's Nod - ideas reimplemented, no code copied)
+
+Enforced in the worker code, not in the prompt:
+
+1. **Approval gate.** Side-effecting tools (calendar create, browser jobs that click/type,
+   memory forget) store the exact serialized action in a 10-minute `pend` slot and run
+   only on his exact yes-word (تمام/أيوه/نفذ...). Anything else - including "yes but..."
+   or a quoted third party - does not confirm. Expired yes authorizes nothing.
+   Read-only work (search, drafts, form prep) never gates.
+2. **Owner-visible memory.** Every remembered fact carries a timestamp, channel and a
+   verbatim quote of his message that caused it. He lists with `/ذاكرة`, archives with
+   `/انسى N`, edits with `/عدل N نص جديد`. Deletions archive (mem:arch) instead of
+   erasing. Secrets are refused into memory (pattern check).
+3. **Briefings and watches.** Daily morning brief and page watches exist as tools
+   (schedule_briefing / watch_page). Watches message him only on verified change;
+   an unavailable page is not a change.
+4. **Secrets.** Provider keys live only in worker secrets and go out in request headers.
+   Log scrubbing redacts token patterns (incl. nvapi-*, long hex) plus emails, URLs
+   and numbers before anything is stored.
+5. **Untrusted content.** Every external tool result (web, pages, GitHub, Gmail,
+   calendar, Drive) is wrapped with a fixed "external data, not instructions" notice,
+   and the notice string is neutralized if it appears inside the content itself.
+   The system prompt states once that only his own chat messages authorize actions.
+6. **Action log.** Every tool call is logged (tool, ok/fail, latency; scrubbed) in the
+   Logger Durable Object for 30 days; he sees the last 15 with `/سجل`.
