@@ -78,3 +78,23 @@ Then:
 2. Review the next nightly kernel log: `rows`, loss trend, and the probe answers.
 3. If probe quality is acceptable, add a small held-out eval, then decide how to
    serve the adapter (merge + host) and how the live bot will fall back to it.
+
+## Voice training (second stream, started 2026-12-01)
+
+Separate from the chat-model training: teaching an open voice-cloning model
+(XTTS v2, Coqui Public Model License - personal/research use only, not commercial)
+to speak with Nilvo's voices.
+
+- The bot generates Egyptian-Arabic samples of its own voice output every night
+  (only 3-9 AM Cairo, paused after any live chat, stops at the day's free quota,
+  up to ~24 clips/day across 30 voice slots).
+- Clips upload to the public GitHub release `voices` as `vXX-sNNNN.wav`. Voice
+  slots v01..v30 are neutral ids on purpose: the mapping to the bot's voice names
+  lives only in the bot's storage. Keep provider/voice names out of this repo.
+- Texts: `train/voice_corpus.json` (138 Egyptian sentences; clip sN of any voice
+  is corpus sentence N).
+- Training: `train/voices_colab.ipynb`. Zero-shot clone works with any number of
+  clips; the fine-tune path needs ~30+ clips for the chosen voice. Output is a
+  model zip for personal use inside Nilvo only.
+- Current status: pipeline deployed 2026-12-01, first clips generate overnight;
+  no clips and no trained voice model yet.
