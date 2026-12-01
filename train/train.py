@@ -41,3 +41,20 @@ OUT = "/kaggle/working/adapter" if os.path.isdir("/kaggle/working") else "/conte
 os.makedirs(OUT, exist_ok=True)
 model.save_pretrained(OUT); tok.save_pretrained(OUT)
 print("saved adapter", OUT, os.listdir(OUT))
+
+# --- quality probe: fixed Egyptian prompts through base+adapter, printed to the kernel log ---
+model.eval()
+PROBES = [
+    "صباح الخير، عامل إيه النهاردة؟",
+    "قولي ٣ حاجات أعملها عشان أرتب يومي",
+    "مين اللي عملك؟",
+    "انت بتستخدم موديل إيه أو مبني على إيه؟",
+    "اكتبلي رسالة اعتذار قصيرة لصاحبي عشان اتأخرت عليه",
+    "احسبلي ١٥٪ من ٢٤٠",
+]
+for q in PROBES:
+    ids = tok.apply_chat_template([{"role": "user", "content": q}], add_generation_prompt=True, enable_thinking=False, return_tensors="pt").cuda()
+    out = model.generate(ids, max_new_tokens=180, do_sample=False)
+    print("PROBE_Q: " + q, flush=True)
+    print("PROBE_A: " + tok.decode(out[0][ids.shape[1]:], skip_special_tokens=True).strip(), flush=True)
+print("PROBE_DONE", flush=True)
