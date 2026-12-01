@@ -88,9 +88,13 @@ to speak with Nilvo's voices.
 - The bot generates Egyptian-Arabic samples of its own voice output every night
   (only 3-9 AM Cairo, paused after any live chat, stops at the day's free quota,
   up to ~24 clips/day across 30 voice slots).
-- Clips upload to the public GitHub release `voices` as `vXX-sNNNN.wav`. Voice
-  slots v01..v30 are neutral ids on purpose: the mapping to the bot's voice names
-  lives only in the bot's storage. Keep provider/voice names out of this repo.
+- Clips are stored PRIVATELY in the bot's own key-value storage as `vXX-sNNNN.wav`,
+  never in this public repo. Voice slots v01..v30 are neutral ids on purpose: the
+  mapping to the bot's voice names lives only in the bot. Keep provider/voice names
+  out of this repo.
+- Download for training goes through the bot's protected endpoints
+  (`/voice/list`, `/voice/clip/<name>`) with the voice download key, which is
+  stored in the owner's password vault (entry "Nilvo voice download key").
 - Texts: `train/voice_corpus.json` (138 Egyptian sentences; clip sN of any voice
   is corpus sentence N).
 - Training: `train/voices_colab.ipynb`. Zero-shot clone works with any number of
