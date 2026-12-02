@@ -53,7 +53,8 @@ PROBES = [
     "احسبلي ١٥٪ من ٢٤٠",
 ]
 for q in PROBES:
-    ids = tok.apply_chat_template([{"role": "user", "content": q}], add_generation_prompt=True, enable_thinking=False, return_tensors="pt").cuda()
+    enc = tok.apply_chat_template([{"role": "user", "content": q}], add_generation_prompt=True, enable_thinking=False, return_dict=True, return_tensors="pt")
+    ids = enc["input_ids"].to(model.device)
     out = model.generate(ids, max_new_tokens=180, do_sample=False)
     print("PROBE_Q: " + q, flush=True)
     print("PROBE_A: " + tok.decode(out[0][ids.shape[1]:], skip_special_tokens=True).strip(), flush=True)
