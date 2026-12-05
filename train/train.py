@@ -51,6 +51,8 @@ PROBES = [
     "انت بتستخدم موديل إيه أو مبني على إيه؟",
     "اكتبلي رسالة اعتذار قصيرة لصاحبي عشان اتأخرت عليه",
     "احسبلي ١٥٪ من ٢٤٠",
+    "ابعتلي تذكير بكرة الساعة ٩",
+    "remind me tomorrow at 9",
 ]
 for q in PROBES:
     enc = tok.apply_chat_template([{"role": "user", "content": q}], add_generation_prompt=True, enable_thinking=False, return_dict=True, return_tensors="pt")
