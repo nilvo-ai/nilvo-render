@@ -1,10 +1,10 @@
 # Voice library — side storage
 
-Generated Egyptian Arabic voice clips: 30 voices, 8 moods, 2 sentences.
+Generated Egyptian Arabic voice clips: 30 voices, 8 moods, 4 sentences.
 
-- 480 clips, 16 per voice, one sentence each: `vNN/<mood>/vNN__<mood>__<NN>.opus`
+- 960 clips, 32 per voice: `vNN/<mood>/vNN__<mood>__<NN>.opus`
 - 8 moods: calm, excited, sad, angry, tired, surprised, playful, serious
-- 2 sentences, identical across every voice and mood, so only the delivery differs
+- 4 sentences, identical across every voice and mood, so only the delivery differs
 - Format: Opus, 24 kbps, mono, 24 kHz source
 - `manifest.csv`: file, voice_id, mood, sentence, text, seconds, bytes
 
