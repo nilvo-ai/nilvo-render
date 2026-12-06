@@ -1,0 +1,113 @@
+file|voice_id|mood|sentence|text|seconds|bytes
+v01/angry/v01__angry__01.opus|v01|angry|1|أنا نيلفو، مساعدك الشخصي.|3.0|7878
+v01/angry/v01__angry__02.opus|v01|angry|2|النهاردة الجو حلو في إسكندرية.|2.28|5698
+v01/calm/v01__calm__01.opus|v01|calm|1|أنا نيلفو، مساعدك الشخصي.|3.28|8349
+v01/calm/v01__calm__02.opus|v01|calm|2|النهاردة الجو حلو في إسكندرية.|2.96|7826
+v01/excited/v01__excited__01.opus|v01|excited|1|أنا نيلفو، مساعدك الشخصي.|2.36|6861
+v01/excited/v01__excited__02.opus|v01|excited|2|النهاردة الجو حلو في إسكندرية.|2.32|7265
+v01/playful/v01__playful__01.opus|v01|playful|1|أنا نيلفو، مساعدك الشخصي.|2.92|8076
+v01/playful/v01__playful__02.opus|v01|playful|2|النهاردة الجو حلو في إسكندرية.|3.6|11990
+v01/sad/v01__sad__01.opus|v01|sad|1|أنا نيلفو، مساعدك الشخصي.|3.88|10015
+v01/sad/v01__sad__02.opus|v01|sad|2|النهاردة الجو حلو في إسكندرية.|3.72|11321
+v01/serious/v01__serious__01.opus|v01|serious|1|أنا نيلفو، مساعدك الشخصي.|3.08|8163
+v01/serious/v01__serious__02.opus|v01|serious|2|النهاردة الجو حلو في إسكندرية.|2.6|6881
+v01/surprised/v01__surprised__01.opus|v01|surprised|1|أنا نيلفو، مساعدك الشخصي.|3.12|8055
+v01/surprised/v01__surprised__02.opus|v01|surprised|2|النهاردة الجو حلو في إسكندرية.|2.68|6772
+v01/tired/v01__tired__01.opus|v01|tired|1|أنا نيلفو، مساعدك الشخصي.|4.0|11052
+v01/tired/v01__tired__02.opus|v01|tired|2|النهاردة الجو حلو في إسكندرية.|4.84|13620
+v02/angry/v02__angry__01.opus|v02|angry|1|أنا نيلفو، مساعدك الشخصي.|2.84|7825
+v02/angry/v02__angry__02.opus|v02|angry|2|النهاردة الجو حلو في إسكندرية.|2.52|7210
+v02/calm/v02__calm__01.opus|v02|calm|1|أنا نيلفو، مساعدك الشخصي.|3.12|7858
+v02/calm/v02__calm__02.opus|v02|calm|2|النهاردة الجو حلو في إسكندرية.|2.8|7168
+v02/excited/v02__excited__01.opus|v02|excited|1|أنا نيلفو، مساعدك الشخصي.|2.4|6090
+v02/excited/v02__excited__02.opus|v02|excited|2|النهاردة الجو حلو في إسكندرية.|2.16|7039
+v02/playful/v02__playful__01.opus|v02|playful|1|أنا نيلفو، مساعدك الشخصي.|3.04|7397
+v02/playful/v02__playful__02.opus|v02|playful|2|النهاردة الجو حلو في إسكندرية.|2.68|6277
+v02/sad/v02__sad__01.opus|v02|sad|1|أنا نيلفو، مساعدك الشخصي.|4.12|11077
+v02/sad/v02__sad__02.opus|v02|sad|2|النهاردة الجو حلو في إسكندرية.|3.2|8249
+v02/serious/v02__serious__01.opus|v02|serious|1|أنا نيلفو، مساعدك الشخصي.|3.16|8362
+v02/serious/v02__serious__02.opus|v02|serious|2|النهاردة الجو حلو في إسكندرية.|2.68|6989
+v02/surprised/v02__surprised__01.opus|v02|surprised|1|أنا نيلفو، مساعدك الشخصي.|3.04|7762
+v02/surprised/v02__surprised__02.opus|v02|surprised|2|النهاردة الجو حلو في إسكندرية.|2.88|7827
+v02/tired/v02__tired__01.opus|v02|tired|1|أنا نيلفو، مساعدك الشخصي.|4.72|13793
+v02/tired/v02__tired__02.opus|v02|tired|2|النهاردة الجو حلو في إسكندرية.|3.92|10442
+v03/angry/v03__angry__01.opus|v03|angry|1|أنا نيلفو، مساعدك الشخصي.|3.36|9023
+v03/angry/v03__angry__02.opus|v03|angry|2|النهاردة الجو حلو في إسكندرية.|2.64|6836
+v03/calm/v03__calm__01.opus|v03|calm|1|أنا نيلفو، مساعدك الشخصي.|3.56|9019
+v03/calm/v03__calm__02.opus|v03|calm|2|النهاردة الجو حلو في إسكندرية.|2.84|7595
+v03/excited/v03__excited__01.opus|v03|excited|1|أنا نيلفو، مساعدك الشخصي.|2.32|5726
+v03/excited/v03__excited__02.opus|v03|excited|2|النهاردة الجو حلو في إسكندرية.|2.32|5831
+v03/playful/v03__playful__01.opus|v03|playful|1|أنا نيلفو، مساعدك الشخصي.|2.8|7435
+v03/playful/v03__playful__02.opus|v03|playful|2|النهاردة الجو حلو في إسكندرية.|2.92|8230
+v03/sad/v03__sad__01.opus|v03|sad|1|أنا نيلفو، مساعدك الشخصي.|4.72|11915
+v03/sad/v03__sad__02.opus|v03|sad|2|النهاردة الجو حلو في إسكندرية.|3.76|10698
+v03/serious/v03__serious__01.opus|v03|serious|1|أنا نيلفو، مساعدك الشخصي.|3.12|9212
+v03/serious/v03__serious__02.opus|v03|serious|2|النهاردة الجو حلو في إسكندرية.|2.72|7348
+v03/surprised/v03__surprised__01.opus|v03|surprised|1|أنا نيلفو، مساعدك الشخصي.|2.8|7518
+v03/surprised/v03__surprised__02.opus|v03|surprised|2|النهاردة الجو حلو في إسكندرية.|2.56|7195
+v03/tired/v03__tired__01.opus|v03|tired|1|أنا نيلفو، مساعدك الشخصي.|4.12|11080
+v03/tired/v03__tired__02.opus|v03|tired|2|النهاردة الجو حلو في إسكندرية.|4.0|12386
+v04/angry/v04__angry__01.opus|v04|angry|1|أنا نيلفو، مساعدك الشخصي.|2.84|8088
+v04/angry/v04__angry__02.opus|v04|angry|2|النهاردة الجو حلو في إسكندرية.|2.88|7798
+v04/calm/v04__calm__01.opus|v04|calm|1|أنا نيلفو، مساعدك الشخصي.|3.76|10072
+v04/calm/v04__calm__02.opus|v04|calm|2|النهاردة الجو حلو في إسكندرية.|4.4|12695
+v04/excited/v04__excited__01.opus|v04|excited|1|أنا نيلفو، مساعدك الشخصي.|2.6|7183
+v04/excited/v04__excited__02.opus|v04|excited|2|النهاردة الجو حلو في إسكندرية.|2.44|6995
+v04/playful/v04__playful__01.opus|v04|playful|1|أنا نيلفو، مساعدك الشخصي.|2.88|7607
+v04/playful/v04__playful__02.opus|v04|playful|2|النهاردة الجو حلو في إسكندرية.|3.08|8432
+v04/sad/v04__sad__01.opus|v04|sad|1|أنا نيلفو، مساعدك الشخصي.|5.0|13917
+v04/sad/v04__sad__02.opus|v04|sad|2|النهاردة الجو حلو في إسكندرية.|3.36|9208
+v04/serious/v04__serious__01.opus|v04|serious|1|أنا نيلفو، مساعدك الشخصي.|3.64|9951
+v04/serious/v04__serious__02.opus|v04|serious|2|النهاردة الجو حلو في إسكندرية.|3.28|9470
+v04/surprised/v04__surprised__01.opus|v04|surprised|1|أنا نيلفو، مساعدك الشخصي.|2.76|8034
+v04/surprised/v04__surprised__02.opus|v04|surprised|2|النهاردة الجو حلو في إسكندرية.|2.72|6970
+v04/tired/v04__tired__01.opus|v04|tired|1|أنا نيلفو، مساعدك الشخصي.|5.36|17208
+v04/tired/v04__tired__02.opus|v04|tired|2|النهاردة الجو حلو في إسكندرية.|5.0|15661
+v05/angry/v05__angry__01.opus|v05|angry|1|أنا نيلفو، مساعدك الشخصي.|2.76|7222
+v05/angry/v05__angry__02.opus|v05|angry|2|النهاردة الجو حلو في إسكندرية.|2.52|6695
+v05/calm/v05__calm__01.opus|v05|calm|1|أنا نيلفو، مساعدك الشخصي.|3.28|8690
+v05/calm/v05__calm__02.opus|v05|calm|2|النهاردة الجو حلو في إسكندرية.|2.96|8215
+v05/excited/v05__excited__01.opus|v05|excited|1|أنا نيلفو، مساعدك الشخصي.|2.48|6701
+v05/excited/v05__excited__02.opus|v05|excited|2|النهاردة الجو حلو في إسكندرية.|2.44|6603
+v05/playful/v05__playful__01.opus|v05|playful|1|أنا نيلفو، مساعدك الشخصي.|2.52|6657
+v05/playful/v05__playful__02.opus|v05|playful|2|النهاردة الجو حلو في إسكندرية.|2.96|7962
+v05/sad/v05__sad__01.opus|v05|sad|1|أنا نيلفو، مساعدك الشخصي.|3.88|10544
+v05/sad/v05__sad__02.opus|v05|sad|2|النهاردة الجو حلو في إسكندرية.|3.8|10238
+v05/serious/v05__serious__01.opus|v05|serious|1|أنا نيلفو، مساعدك الشخصي.|2.88|8227
+v05/serious/v05__serious__02.opus|v05|serious|2|النهاردة الجو حلو في إسكندرية.|3.08|8126
+v05/surprised/v05__surprised__01.opus|v05|surprised|1|أنا نيلفو، مساعدك الشخصي.|3.08|8961
+v05/surprised/v05__surprised__02.opus|v05|surprised|2|النهاردة الجو حلو في إسكندرية.|2.44|6410
+v05/tired/v05__tired__01.opus|v05|tired|1|أنا نيلفو، مساعدك الشخصي.|4.28|11902
+v05/tired/v05__tired__02.opus|v05|tired|2|النهاردة الجو حلو في إسكندرية.|3.8|10625
+v06/angry/v06__angry__01.opus|v06|angry|1|أنا نيلفو، مساعدك الشخصي.|2.84|7640
+v06/angry/v06__angry__02.opus|v06|angry|2|النهاردة الجو حلو في إسكندرية.|2.96|8916
+v06/calm/v06__calm__01.opus|v06|calm|1|أنا نيلفو، مساعدك الشخصي.|3.28|9014
+v06/calm/v06__calm__02.opus|v06|calm|2|النهاردة الجو حلو في إسكندرية.|2.84|8151
+v06/excited/v06__excited__01.opus|v06|excited|1|أنا نيلفو، مساعدك الشخصي.|2.28|5939
+v06/excited/v06__excited__02.opus|v06|excited|2|النهاردة الجو حلو في إسكندرية.|2.56|6685
+v06/playful/v06__playful__01.opus|v06|playful|1|أنا نيلفو، مساعدك الشخصي.|3.28|9279
+v06/playful/v06__playful__02.opus|v06|playful|2|النهاردة الجو حلو في إسكندرية.|2.88|7513
+v06/sad/v06__sad__01.opus|v06|sad|1|أنا نيلفو، مساعدك الشخصي.|4.76|14466
+v06/sad/v06__sad__02.opus|v06|sad|2|النهاردة الجو حلو في إسكندرية.|3.72|10717
+v06/serious/v06__serious__01.opus|v06|serious|1|أنا نيلفو، مساعدك الشخصي.|3.36|9162
+v06/serious/v06__serious__02.opus|v06|serious|2|النهاردة الجو حلو في إسكندرية.|2.48|6553
+v06/surprised/v06__surprised__01.opus|v06|surprised|1|أنا نيلفو، مساعدك الشخصي.|3.16|9056
+v06/surprised/v06__surprised__02.opus|v06|surprised|2|النهاردة الجو حلو في إسكندرية.|2.68|7751
+v06/tired/v06__tired__01.opus|v06|tired|1|أنا نيلفو، مساعدك الشخصي.|4.0|11311
+v06/tired/v06__tired__02.opus|v06|tired|2|النهاردة الجو حلو في إسكندرية.|3.4|10129
+v07/angry/v07__angry__01.opus|v07|angry|1|أنا نيلفو، مساعدك الشخصي.|3.72|10418
+v07/angry/v07__angry__02.opus|v07|angry|2|النهاردة الجو حلو في إسكندرية.|2.64|6812
+v07/calm/v07__calm__01.opus|v07|calm|1|أنا نيلفو، مساعدك الشخصي.|3.4|8720
+v07/calm/v07__calm__02.opus|v07|calm|2|النهاردة الجو حلو في إسكندرية.|3.44|9116
+v07/excited/v07__excited__01.opus|v07|excited|1|أنا نيلفو، مساعدك الشخصي.|2.36|5899
+v07/excited/v07__excited__02.opus|v07|excited|2|النهاردة الجو حلو في إسكندرية.|2.76|7775
+v07/playful/v07__playful__01.opus|v07|playful|1|أنا نيلفو، مساعدك الشخصي.|3.48|8929
+v07/playful/v07__playful__02.opus|v07|playful|2|النهاردة الجو حلو في إسكندرية.|3.76|10894
+v07/sad/v07__sad__01.opus|v07|sad|1|أنا نيلفو، مساعدك الشخصي.|5.08|13576
+v07/sad/v07__sad__02.opus|v07|sad|2|النهاردة الجو حلو في إسكندرية.|3.84|10733
+v07/serious/v07__serious__01.opus|v07|serious|1|أنا نيلفو، مساعدك الشخصي.|3.32|9230
+v07/serious/v07__serious__02.opus|v07|serious|2|النهاردة الجو حلو في إسكندرية.|2.84|7312
+v07/surprised/v07__surprised__01.opus|v07|surprised|1|أنا نيلفو، مساعدك الشخصي.|3.04|7739
+v07/surprised/v07__surprised__02.opus|v07|surprised|2|النهاردة الجو حلو في إسكندرية.|2.8|7763
+v07/tired/v07__tired__01.opus|v07|tired|1|أنا نيلفو، مساعدك الشخصي.|4.16|12062
+v07/tired/v07__tired__02.opus|v07|tired|2|النهاردة الجو حلو في إسكندرية.|3.4|9557
